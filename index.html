@@ -1,0 +1,1458 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Git & GitHub — Guia Visual</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #f5f3ef;
+        --bg2: #edeae4;
+        --ink: #1a1814;
+        --ink2: #4a4640;
+        --ink3: #8a837a;
+        --rule: rgba(26, 24, 20, 0.1);
+
+        --c-amber: #c4621a;
+        --c-amber-bg: #fdf0e6;
+        --c-amber-mid: #e8944a;
+
+        --c-slate: #2b4a6f;
+        --c-slate-bg: #eaf0f8;
+        --c-slate-mid: #5b7fa8;
+
+        --c-sage: #2e5940;
+        --c-sage-bg: #e8f2ec;
+        --c-sage-mid: #5c9171;
+
+        --c-plum: #5a2d6e;
+        --c-plum-bg: #f0eaf5;
+        --c-plum-mid: #9060b0;
+
+        --c-rose: #8b2e3f;
+        --c-rose-bg: #f7eaec;
+        --c-rose-mid: #c0607a;
+
+        --c-teal: #1e5858;
+        --c-teal-bg: #e6f2f2;
+        --c-teal-mid: #4a9090;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* subtle grain */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.6;
+      }
+
+      .container {
+        position: relative;
+        z-index: 1;
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 0 32px;
+      }
+
+      /* ── HEADER ─────────────────────────────────── */
+      .site-header {
+        position: relative;
+        z-index: 2;
+        padding: 28px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--rule);
+        max-width: 100%;
+      }
+
+      .header-logo {
+        font-family: "DM Mono", monospace;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink3);
+        letter-spacing: 0.04em;
+      }
+
+      .header-tag {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        color: var(--ink3);
+        border: 1px solid var(--rule);
+        padding: 4px 12px;
+        border-radius: 100px;
+      }
+
+      /* ── HERO ────────────────────────────────────── */
+      .hero {
+        position: relative;
+        z-index: 1;
+        padding: 80px 32px 72px;
+        max-width: 1160px;
+        margin: 0 auto;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .hero-eyebrow {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--c-amber);
+        margin-bottom: 24px;
+      }
+
+      .hero-title {
+        font-family: "DM Serif Display", serif;
+        font-size: clamp(52px, 8vw, 100px);
+        line-height: 0.92;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        margin-bottom: 32px;
+      }
+
+      .hero-title em {
+        font-style: italic;
+        color: var(--c-amber);
+      }
+
+      .hero-cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: end;
+        margin-top: 48px;
+      }
+
+      .hero-lead {
+        font-size: 18px;
+        line-height: 1.7;
+        color: var(--ink2);
+        font-weight: 300;
+      }
+
+      .hero-lead strong {
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-end;
+      }
+
+      .hero-stat {
+        text-align: right;
+      }
+
+      .hero-stat-num {
+        font-family: "DM Serif Display", serif;
+        font-size: 42px;
+        line-height: 1;
+        color: var(--ink);
+      }
+
+      .hero-stat-label {
+        font-size: 12px;
+        color: var(--ink3);
+        margin-top: 2px;
+      }
+
+      .hero-divider {
+        width: 1px;
+        height: 60px;
+        background: var(--rule);
+        align-self: center;
+      }
+
+      /* ── SECTION HEADER ──────────────────────────── */
+      .section-header {
+        padding: 64px 0 40px;
+        display: flex;
+        align-items: baseline;
+        gap: 16px;
+        border-bottom: 1px solid var(--rule);
+        margin-bottom: 40px;
+      }
+
+      .section-number {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        color: var(--ink3);
+        flex-shrink: 0;
+      }
+
+      .section-title {
+        font-family: "DM Serif Display", serif;
+        font-size: clamp(28px, 4vw, 44px);
+        line-height: 1.05;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        flex: 1;
+      }
+
+      .section-title em {
+        font-style: italic;
+        color: var(--c-amber);
+      }
+
+      /* ── ANALOGY CARD ────────────────────────────── */
+      .analogy-wrap {
+        padding-bottom: 64px;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .analogy-card {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+        border: 1px solid var(--rule);
+        border-radius: 16px;
+        overflow: hidden;
+        background: white;
+      }
+
+      .analogy-side {
+        padding: 48px;
+      }
+
+      .analogy-side:first-child {
+        border-right: 1px solid var(--rule);
+        background: linear-gradient(145deg, #fffdf9 0%, #fef7ed 100%);
+      }
+
+      .analogy-side:last-child {
+        background: linear-gradient(145deg, #f5f8ff 0%, #eaf0fa 100%);
+      }
+
+      .analogy-icon {
+        font-size: 40px;
+        margin-bottom: 20px;
+        display: block;
+      }
+
+      .analogy-kicker {
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+
+      .analogy-side:first-child .analogy-kicker {
+        color: var(--c-amber);
+      }
+      .analogy-side:last-child .analogy-kicker {
+        color: var(--c-slate);
+      }
+
+      .analogy-heading {
+        font-family: "DM Serif Display", serif;
+        font-size: 28px;
+        letter-spacing: -0.01em;
+        margin-bottom: 14px;
+        color: var(--ink);
+      }
+
+      .analogy-text {
+        font-size: 15px;
+        line-height: 1.75;
+        color: var(--ink2);
+        font-weight: 300;
+      }
+
+      /* ── CONCEPT CARDS ───────────────────────────── */
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 64px;
+      }
+
+      .concept-card {
+        position: relative;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--rule);
+        cursor: pointer;
+        transition:
+          transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+          box-shadow 0.25s;
+      }
+
+      .concept-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 16px 48px rgba(26, 24, 20, 0.1);
+      }
+
+      .card-inner {
+        padding: 32px 28px 28px;
+        height: 100%;
+      }
+
+      /* color variants */
+      .cc-amber .card-inner {
+        background: linear-gradient(
+          150deg,
+          #fffdf9 0%,
+          var(--c-amber-bg) 55%,
+          #fde8d0 100%
+        );
+      }
+      .cc-slate .card-inner {
+        background: linear-gradient(
+          150deg,
+          #f8faff 0%,
+          var(--c-slate-bg) 55%,
+          #d8e6f5 100%
+        );
+      }
+      .cc-sage .card-inner {
+        background: linear-gradient(
+          150deg,
+          #f7fbf8 0%,
+          var(--c-sage-bg) 55%,
+          #d2e8da 100%
+        );
+      }
+      .cc-plum .card-inner {
+        background: linear-gradient(
+          150deg,
+          #faf7fd 0%,
+          var(--c-plum-bg) 55%,
+          #e0d0ee 100%
+        );
+      }
+      .cc-rose .card-inner {
+        background: linear-gradient(
+          150deg,
+          #fdf8f8 0%,
+          var(--c-rose-bg) 55%,
+          #f0d0d8 100%
+        );
+      }
+      .cc-teal .card-inner {
+        background: linear-gradient(
+          150deg,
+          #f5fbfb 0%,
+          var(--c-teal-bg) 55%,
+          #c8e4e4 100%
+        );
+      }
+
+      .card-accent-line {
+        height: 2px;
+        border-radius: 2px;
+        margin-bottom: 24px;
+        width: 40px;
+      }
+
+      .cc-amber .card-accent-line {
+        background: linear-gradient(90deg, var(--c-amber), var(--c-amber-mid));
+      }
+      .cc-slate .card-accent-line {
+        background: linear-gradient(90deg, var(--c-slate), var(--c-slate-mid));
+      }
+      .cc-sage .card-accent-line {
+        background: linear-gradient(90deg, var(--c-sage), var(--c-sage-mid));
+      }
+      .cc-plum .card-accent-line {
+        background: linear-gradient(90deg, var(--c-plum), var(--c-plum-mid));
+      }
+      .cc-rose .card-accent-line {
+        background: linear-gradient(90deg, var(--c-rose), var(--c-rose-mid));
+      }
+      .cc-teal .card-accent-line {
+        background: linear-gradient(90deg, var(--c-teal), var(--c-teal-mid));
+      }
+
+      .card-label {
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+
+      .cc-amber .card-label {
+        color: var(--c-amber);
+      }
+      .cc-slate .card-label {
+        color: var(--c-slate);
+      }
+      .cc-sage .card-label {
+        color: var(--c-sage);
+      }
+      .cc-plum .card-label {
+        color: var(--c-plum);
+      }
+      .cc-rose .card-label {
+        color: var(--c-rose);
+      }
+      .cc-teal .card-label {
+        color: var(--c-teal);
+      }
+
+      .card-name {
+        font-family: "DM Serif Display", serif;
+        font-size: 26px;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        margin-bottom: 12px;
+        line-height: 1.1;
+      }
+
+      .card-desc {
+        font-size: 13.5px;
+        line-height: 1.65;
+        color: var(--ink2);
+        font-weight: 300;
+      }
+
+      .card-properties {
+        margin-top: 20px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(26, 24, 20, 0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .prop-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .prop-label {
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        color: var(--ink3);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        flex-shrink: 0;
+        width: 60px;
+      }
+
+      .prop-bar-track {
+        flex: 1;
+        height: 2px;
+        background: rgba(26, 24, 20, 0.1);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+
+      .prop-bar-fill {
+        height: 100%;
+        border-radius: 2px;
+        transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .cc-amber .prop-bar-fill {
+        background: linear-gradient(90deg, var(--c-amber), var(--c-amber-mid));
+      }
+      .cc-slate .prop-bar-fill {
+        background: linear-gradient(90deg, var(--c-slate), var(--c-slate-mid));
+      }
+      .cc-sage .prop-bar-fill {
+        background: linear-gradient(90deg, var(--c-sage), var(--c-sage-mid));
+      }
+      .cc-plum .prop-bar-fill {
+        background: linear-gradient(90deg, var(--c-plum), var(--c-plum-mid));
+      }
+      .cc-rose .prop-bar-fill {
+        background: linear-gradient(90deg, var(--c-rose), var(--c-rose-mid));
+      }
+      .cc-teal .prop-bar-fill {
+        background: linear-gradient(90deg, var(--c-teal), var(--c-teal-mid));
+      }
+
+      .prop-val {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        color: var(--ink3);
+        width: 24px;
+        text-align: right;
+        flex-shrink: 0;
+      }
+
+      .cards-hint {
+        text-align: center;
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        color: var(--ink3);
+        margin-top: -24px;
+        margin-bottom: 64px;
+        letter-spacing: 0.04em;
+      }
+
+      /* ── FLOW STEPS ──────────────────────────────── */
+      .flow-section {
+        padding-bottom: 64px;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .flow-track {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 0;
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        overflow: hidden;
+        background: white;
+      }
+
+      .flow-step {
+        padding: 28px 22px;
+        border-right: 1px solid var(--rule);
+        cursor: default;
+        transition: background 0.2s;
+      }
+
+      .flow-step:last-child {
+        border-right: none;
+      }
+
+      .flow-step:hover {
+        background: var(--bg);
+      }
+
+      .flow-num {
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        color: var(--ink3);
+        letter-spacing: 0.1em;
+        margin-bottom: 16px;
+      }
+
+      .flow-cmd {
+        font-family: "DM Mono", monospace;
+        font-size: 12px;
+        font-weight: 500;
+        margin-bottom: 10px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        display: inline-block;
+      }
+
+      .flow-step:nth-child(1) .flow-cmd {
+        background: var(--c-amber-bg);
+        color: var(--c-amber);
+      }
+      .flow-step:nth-child(2) .flow-cmd {
+        background: var(--c-slate-bg);
+        color: var(--c-slate);
+      }
+      .flow-step:nth-child(3) .flow-cmd {
+        background: var(--c-sage-bg);
+        color: var(--c-sage);
+      }
+      .flow-step:nth-child(4) .flow-cmd {
+        background: var(--c-plum-bg);
+        color: var(--c-plum);
+      }
+      .flow-step:nth-child(5) .flow-cmd {
+        background: var(--c-teal-bg);
+        color: var(--c-teal);
+      }
+
+      .flow-title {
+        font-family: "DM Serif Display", serif;
+        font-size: 18px;
+        color: var(--ink);
+        margin-bottom: 8px;
+        line-height: 1.1;
+      }
+
+      .flow-desc {
+        font-size: 12.5px;
+        line-height: 1.6;
+        color: var(--ink3);
+        font-weight: 300;
+      }
+
+      /* ── COMMANDS ────────────────────────────────── */
+      .commands-section {
+        padding-bottom: 64px;
+      }
+
+      .commands-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .cmd-row {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 0;
+        border: 1px solid var(--rule);
+        border-radius: 10px;
+        overflow: hidden;
+        background: white;
+        transition: box-shadow 0.2s;
+      }
+
+      .cmd-row:hover {
+        box-shadow: 0 4px 20px rgba(26, 24, 20, 0.07);
+      }
+
+      .cmd-left {
+        padding: 20px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        border-right: 1px solid var(--rule);
+      }
+
+      .cmd-icon-wrap {
+        font-size: 20px;
+        line-height: 1;
+      }
+
+      .cmd-title {
+        font-family: "DM Serif Display", serif;
+        font-size: 17px;
+        color: var(--ink);
+        line-height: 1.1;
+      }
+
+      .cmd-right {
+        padding: 20px 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .cmd-code {
+        font-family: "DM Mono", monospace;
+        font-size: 12px;
+        color: var(--ink2);
+        background: var(--bg);
+        border: 1px solid var(--rule);
+        padding: 8px 12px;
+        border-radius: 6px;
+        line-height: 1.6;
+      }
+
+      .cmd-desc {
+        font-size: 12.5px;
+        line-height: 1.6;
+        color: var(--ink3);
+        font-weight: 300;
+      }
+
+      /* accent left borders per theme */
+      .cmd-row.ca {
+        border-left: 3px solid var(--c-amber);
+      }
+      .cmd-row.cs {
+        border-left: 3px solid var(--c-slate);
+      }
+      .cmd-row.cg {
+        border-left: 3px solid var(--c-sage);
+      }
+      .cmd-row.cp {
+        border-left: 3px solid var(--c-plum);
+      }
+      .cmd-row.cr {
+        border-left: 3px solid var(--c-rose);
+      }
+      .cmd-row.ct {
+        border-left: 3px solid var(--c-teal);
+      }
+
+      /* ── MODAL ───────────────────────────────────── */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(26, 24, 20, 0.55);
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+        backdrop-filter: blur(6px);
+      }
+
+      .modal-overlay.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      .modal-box {
+        background: white;
+        border-radius: 18px;
+        max-width: 560px;
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+        transform: translateY(16px) scale(0.98);
+        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .modal-overlay.open .modal-box {
+        transform: none;
+      }
+
+      .modal-top-bar {
+        height: 4px;
+      }
+
+      .modal-body {
+        padding: 36px 40px 40px;
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 20px;
+        right: 24px;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 1px solid var(--rule);
+        background: var(--bg);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        color: var(--ink3);
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .modal-close:hover {
+        background: var(--ink);
+        color: white;
+      }
+
+      .modal-kicker {
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+
+      .modal-title {
+        font-family: "DM Serif Display", serif;
+        font-size: 36px;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        margin-bottom: 18px;
+        line-height: 1.05;
+      }
+
+      .modal-desc {
+        font-size: 15px;
+        line-height: 1.75;
+        color: var(--ink2);
+        font-weight: 300;
+        margin-bottom: 20px;
+      }
+
+      .modal-code {
+        font-family: "DM Mono", monospace;
+        font-size: 12.5px;
+        line-height: 1.8;
+        background: var(--bg);
+        border: 1px solid var(--rule);
+        border-radius: 10px;
+        padding: 16px 20px;
+        color: var(--ink2);
+        white-space: pre;
+      }
+
+      /* ── FOOTER ──────────────────────────────────── */
+      .site-footer {
+        border-top: 1px solid var(--rule);
+        padding: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1160px;
+        margin: 0 auto;
+      }
+
+      .footer-left {
+        font-family: "DM Serif Display", serif;
+        font-size: 18px;
+        color: var(--ink);
+      }
+
+      .footer-right {
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        color: var(--ink3);
+        letter-spacing: 0.06em;
+      }
+
+      /* ── REVEAL ──────────────────────────────────── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.55s ease,
+          transform 0.55s ease;
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ── RESPONSIVE ──────────────────────────────── */
+      @media (max-width: 900px) {
+        .cards-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .flow-track {
+          grid-template-columns: 1fr 1fr;
+        }
+        .flow-step {
+          border-bottom: 1px solid var(--rule);
+          border-right: 1px solid var(--rule);
+        }
+        .analogy-card {
+          grid-template-columns: 1fr;
+        }
+        .analogy-side:first-child {
+          border-right: none;
+          border-bottom: 1px solid var(--rule);
+        }
+        .hero-cols {
+          grid-template-columns: 1fr;
+        }
+        .hero-meta {
+          align-items: flex-start;
+          flex-direction: row;
+        }
+        .commands-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .flow-track {
+          grid-template-columns: 1fr;
+        }
+        .cmd-row {
+          grid-template-columns: 1fr;
+        }
+        .cmd-left {
+          border-right: none;
+          border-bottom: 1px solid var(--rule);
+        }
+        .container {
+          padding: 0 20px;
+        }
+        .hero {
+          padding: 48px 20px 48px;
+        }
+        .modal-body {
+          padding: 28px 24px 32px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="header-logo">git &amp; github / guia visual</div>
+      <div class="header-tag">v1.0</div>
+    </header>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-eyebrow">Controle de versão — do zero</div>
+      <h1 class="hero-title">
+        Entenda <em>Git</em><br />e GitHub<br />de uma vez.
+      </h1>
+      <div class="hero-cols">
+        <p class="hero-lead">
+          <strong>Git</strong> é o sistema que salva o histórico do seu código
+          localmente. <strong>GitHub</strong> é onde esse histórico vai para a
+          nuvem — e onde times colaboram. Aprenda a diferença e os comandos
+          essenciais.
+        </p>
+        <div class="hero-meta">
+          <div class="hero-stat">
+            <div class="hero-stat-num">6</div>
+            <div class="hero-stat-label">Conceitos fundamentais</div>
+          </div>
+          <div class="hero-divider"></div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">10</div>
+            <div class="hero-stat-label">Comandos essenciais</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- ANALOGY -->
+      <section class="reveal">
+        <div class="section-header">
+          <span class="section-number">01 —</span>
+          <h2 class="section-title">A diferença <em>fundamental</em></h2>
+        </div>
+        <div class="analogy-wrap">
+          <div class="analogy-card">
+            <div class="analogy-side">
+              <span class="analogy-icon">💾</span>
+              <div class="analogy-kicker">Local · No seu computador</div>
+              <h3 class="analogy-heading">Git</h3>
+              <p class="analogy-text">
+                O sistema de controle de versão que roda na sua máquina. Ele
+                rastreia cada mudança nos seus arquivos, guarda snapshots do
+                projeto ao longo do tempo e permite que você volte a qualquer
+                versão anterior. Pense nele como o sistema de saves de um
+                documento — só que infinitamente mais poderoso.
+              </p>
+            </div>
+            <div class="analogy-side">
+              <span class="analogy-icon">☁️</span>
+              <div class="analogy-kicker">Remoto · Na internet</div>
+              <h3 class="analogy-heading">GitHub</h3>
+              <p class="analogy-text">
+                Uma plataforma online que hospeda repositórios Git. É onde você
+                faz backup do seu histórico, compartilha código com o mundo e
+                trabalha junto com outras pessoas. O GitHub não é o Git — ele é
+                um serviço construído <em>sobre</em> o Git, como o Google Drive
+                é construído sobre o conceito de arquivos.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONCEPT CARDS -->
+      <section class="reveal">
+        <div class="section-header">
+          <span class="section-number">02 —</span>
+          <h2 class="section-title">Conceitos <em>essenciais</em></h2>
+        </div>
+        <div class="cards-grid">
+          <div class="concept-card cc-amber" onclick="openModal('repositorio')">
+            <div class="card-inner">
+              <div class="card-accent-line"></div>
+              <div class="card-label">Fundação</div>
+              <div class="card-name">Repositório</div>
+              <div class="card-desc">
+                A pasta do projeto rastreada pelo Git. Guarda todos os arquivos
+                e o histórico completo de alterações.
+              </div>
+              <div class="card-properties">
+                <div class="prop-row">
+                  <span class="prop-label">Impacto</span>
+                  <div class="prop-bar-track">
+                    <div class="prop-bar-fill" style="width: 98%"></div>
+                  </div>
+                  <span class="prop-val">98</span>
+                </div>
+                <div class="prop-row">
+                  <span class="prop-label">Frequência</span>
+                  <div class="prop-bar-track">
+                    <div class="prop-bar-fill" style="width: 99%"></div>
+                  </div>
+                  <span class="prop-val">99</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="concept-card cc-slate" onclick="openModal('commit')">
+            <div class="card-inner">
+              <div class="card-accent-line"></div>
+              <div class="card-label">Snapshot</div>
+              <div class="card-name">Commit</div>
+              <div class="card-desc">
+                Uma fotografia salva do projeto num momento específico,
+                acompanhada de uma mensagem descritiva.
+              </div>
+              <div class="card-properties">
+                <div class="prop-row">
+                  <span class="prop-label">Clareza</span>
+                  <div class="prop-bar-track">
+                    <div class="prop-bar-fill" style="width: 94%"></div>
+                  </div>
+                  <span class="prop-val">94</span>
+                </div>
+                <div class="prop-row">
+                  <span class="prop-label">Frequência</span>
+                  <div class="prop-bar-track">
+                    <div class="prop-bar-fill" style="width: 88%"></div>
+                  </div>
+                  <span class="prop-val">88</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="concept-card cc-sage" onclick="openModal('branch')">
+            <div class="card-inner">
+              <div class="card-accent-line"></div>
+              <div class="card-label">Ramificação</div>
+              <div class="card-name">Branch</div>
+              <div class="card-desc">
+                Uma linha paralela de desenvolvimento. Crie e experimente sem
+                afetar o código principal estável.
+              </div>
+              <div class="card-properties">
+                <div class="prop-row">
+                  <span class="prop-label">Segurança</span>
+                  <div class="prop-bar-track">
+                    <div class="prop-bar-fill" style="width: 92%"></div>
+                  </div>
+                  <span class="prop-val">92</span>
+                </div>
+                <div class="prop-row">
+                  <span class="prop-label">Flexibilidade</span>
+                  <div class="prop-bar-track">
+                    <div class="prop-bar-fill" style="width: 96%"></div>
+                  </div>
+                  <span class="prop-val">96</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="concept-card cc-plum" onclick="openModal('merge')">
+            <div class="card-inner">
+              <div class="card-accent-line"></div>
+              <div class="card-label">Fusão</div>
+              <div class="card-name">Merge</div>
+              <div class="card-desc">
+                Une o histórico de duas branches. Junta trabalho paralelo de
+                volta ao código principal.
+              </div>
+              <div class="card-properties">
+                <div class="prop-row">
+                  <span class="prop-label">Poder</span>
+                  <div class="prop-bar-track">
+                    <div class="prop-bar-fill" style="width: 90%"></div>
+                  </div>
+                  <span class="prop-val">90</span>
+                </div>
+                <div class="prop-row">
+                  <span class="prop-label">Cuidado</span>
+                  <div class="prop-bar-track">
+                    <div class="prop-bar-fill" style="width: 75%"></div>
+                  </div>
+                  <span class="prop-val">75</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="concept-card cc-rose" onclick="openModal('pullrequest')">
+            <div class="card-inner">
+              <div class="card-accent-line"></div>
+              <div class="card-label">Revisão</div>
+              <div class="card-name">Pull Request</div>
+              <div class="card-desc">
+                Proposta para integrar suas mudanças. O time revisa e aprova
+                antes do merge final.
+              </div>
+              <div class="card-properties">
+                <div class="prop-row">
+                  <span class="prop-label">Colaboração</span>
+                  <div class="prop-bar-track">
+                    <div class="prop-bar-fill" style="width: 99%"></div>
+                  </div>
+                  <span class="prop-val">99</span>
+                </div>
+                <div class="prop-row">
+                  <span class="prop-label">Qualidade</span>
+                  <div class="prop-bar-track">
+                    <div class="prop-bar-fill" style="width: 88%"></div>
+                  </div>
+                  <span class="prop-val">88</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="concept-card cc-teal" onclick="openModal('clone')">
+            <div class="card-inner">
+              <div class="card-accent-line"></div>
+              <div class="card-label">Cópia completa</div>
+              <div class="card-name">Clone</div>
+              <div class="card-desc">
+                Baixa um repositório inteiro do GitHub — arquivos, branches e
+                todo o histórico de commits.
+              </div>
+              <div class="card-properties">
+                <div class="prop-row">
+                  <span class="prop-label">Completude</span>
+                  <div class="prop-bar-track">
+                    <div class="prop-bar-fill" style="width: 100%"></div>
+                  </div>
+                  <span class="prop-val">100</span>
+                </div>
+                <div class="prop-row">
+                  <span class="prop-label">Praticidade</span>
+                  <div class="prop-bar-track">
+                    <div class="prop-bar-fill" style="width: 91%"></div>
+                  </div>
+                  <span class="prop-val">91</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="cards-hint">
+          Clique em qualquer card para ver detalhes e exemplos de código
+        </p>
+      </section>
+
+      <!-- FLOW -->
+      <section class="reveal">
+        <div class="section-header">
+          <span class="section-number">03 —</span>
+          <h2 class="section-title">Do zero <em>ao GitHub</em></h2>
+        </div>
+        <div class="flow-section">
+          <div class="flow-track">
+            <div class="flow-step">
+              <div class="flow-num">01</div>
+              <div class="flow-cmd">git init</div>
+              <div class="flow-title">Iniciar</div>
+              <div class="flow-desc">
+                Ativa o Git na pasta do projeto. Só é feito uma vez.
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">02</div>
+              <div class="flow-cmd">git add .</div>
+              <div class="flow-title">Preparar</div>
+              <div class="flow-desc">
+                Marca os arquivos que entrarão no próximo snapshot.
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">03</div>
+              <div class="flow-cmd">git commit -m</div>
+              <div class="flow-title">Salvar</div>
+              <div class="flow-desc">
+                Tira a foto com uma mensagem descritiva do que mudou.
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">04</div>
+              <div class="flow-cmd">git remote add</div>
+              <div class="flow-title">Conectar</div>
+              <div class="flow-desc">
+                Aponta seu repo local para o repositório no GitHub.
+              </div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">05</div>
+              <div class="flow-cmd">git push</div>
+              <div class="flow-title">Enviar</div>
+              <div class="flow-desc">
+                Sobe seus commits para o GitHub. Está na nuvem.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMMANDS -->
+      <section class="reveal">
+        <div class="section-header">
+          <span class="section-number">04 —</span>
+          <h2 class="section-title">Arsenal de <em>comandos</em></h2>
+        </div>
+        <div class="commands-grid">
+          <div class="cmd-row ca">
+            <div class="cmd-left">
+              <div class="cmd-icon-wrap">🏗️</div>
+              <div class="cmd-title">Iniciar projeto</div>
+            </div>
+            <div class="cmd-right">
+              <div class="cmd-code">git init</div>
+              <div class="cmd-desc">
+                Transforma uma pasta em repositório Git. Cria a pasta oculta
+                .git onde tudo é armazenado.
+              </div>
+            </div>
+          </div>
+
+          <div class="cmd-row cs">
+            <div class="cmd-left">
+              <div class="cmd-icon-wrap">📋</div>
+              <div class="cmd-title">Preparar arquivos</div>
+            </div>
+            <div class="cmd-right">
+              <div class="cmd-code">git add arquivo.txt git add . ← todos</div>
+              <div class="cmd-desc">
+                Coloca arquivos na staging area. O ponto seleciona tudo de uma
+                vez.
+              </div>
+            </div>
+          </div>
+
+          <div class="cmd-row cg">
+            <div class="cmd-left">
+              <div class="cmd-icon-wrap">📸</div>
+              <div class="cmd-title">Salvar versão</div>
+            </div>
+            <div class="cmd-right">
+              <div class="cmd-code">git commit -m "mensagem"</div>
+              <div class="cmd-desc">
+                Cria um snapshot com uma descrição. Seja específico — você vai
+                agradecer depois.
+              </div>
+            </div>
+          </div>
+
+          <div class="cmd-row cp">
+            <div class="cmd-left">
+              <div class="cmd-icon-wrap">📜</div>
+              <div class="cmd-title">Ver histórico</div>
+            </div>
+            <div class="cmd-right">
+              <div class="cmd-code">git log --oneline</div>
+              <div class="cmd-desc">
+                Lista todos os commits em formato compacto com ID único de cada
+                um.
+              </div>
+            </div>
+          </div>
+
+          <div class="cmd-row ca">
+            <div class="cmd-left">
+              <div class="cmd-icon-wrap">🌿</div>
+              <div class="cmd-title">Criar branch</div>
+            </div>
+            <div class="cmd-right">
+              <div class="cmd-code">git checkout -b nova-feature</div>
+              <div class="cmd-desc">
+                Cria e já muda para uma nova branch. Trabalhe sem afetar o
+                código principal.
+              </div>
+            </div>
+          </div>
+
+          <div class="cmd-row cs">
+            <div class="cmd-left">
+              <div class="cmd-icon-wrap">🔀</div>
+              <div class="cmd-title">Merge</div>
+            </div>
+            <div class="cmd-right">
+              <div class="cmd-code">git merge nova-feature</div>
+              <div class="cmd-desc">
+                Une a branch indicada na branch atual. Integra o trabalho
+                paralelo de volta.
+              </div>
+            </div>
+          </div>
+
+          <div class="cmd-row cg">
+            <div class="cmd-left">
+              <div class="cmd-icon-wrap">⬆️</div>
+              <div class="cmd-title">Enviar (push)</div>
+            </div>
+            <div class="cmd-right">
+              <div class="cmd-code">git push origin main</div>
+              <div class="cmd-desc">
+                Envia seus commits locais para o GitHub. Origin é o apelido do
+                repositório remoto.
+              </div>
+            </div>
+          </div>
+
+          <div class="cmd-row cp">
+            <div class="cmd-left">
+              <div class="cmd-icon-wrap">⬇️</div>
+              <div class="cmd-title">Baixar (pull)</div>
+            </div>
+            <div class="cmd-right">
+              <div class="cmd-code">git pull origin main</div>
+              <div class="cmd-desc">
+                Baixa e integra as atualizações mais recentes do GitHub na sua
+                máquina.
+              </div>
+            </div>
+          </div>
+
+          <div class="cmd-row cr">
+            <div class="cmd-left">
+              <div class="cmd-icon-wrap">📦</div>
+              <div class="cmd-title">Clonar</div>
+            </div>
+            <div class="cmd-right">
+              <div class="cmd-code">git clone URL-do-repo</div>
+              <div class="cmd-desc">
+                Copia um repositório inteiro do GitHub para o seu computador com
+                todo o histórico.
+              </div>
+            </div>
+          </div>
+
+          <div class="cmd-row ct">
+            <div class="cmd-left">
+              <div class="cmd-icon-wrap">🔍</div>
+              <div class="cmd-title">Ver status</div>
+            </div>
+            <div class="cmd-right">
+              <div class="cmd-code">git status</div>
+              <div class="cmd-desc">
+                Mostra o que foi modificado, o que está na staging e o que ainda
+                não foi rastreado.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-left">Git &amp; GitHub</div>
+      <div class="footer-right">Guia visual · Aprenda com confiança</div>
+    </footer>
+
+    <!-- MODAL -->
+    <div
+      class="modal-overlay"
+      id="modalOverlay"
+      onclick="closeModalOutside(event)"
+    >
+      <div class="modal-box" id="modalBox">
+        <div class="modal-top-bar" id="modalBar"></div>
+        <div class="modal-body">
+          <button class="modal-close" onclick="closeModal()">✕</button>
+          <div class="modal-kicker" id="mKicker"></div>
+          <div class="modal-title" id="mTitle"></div>
+          <div class="modal-desc" id="mDesc"></div>
+          <div class="modal-code" id="mCode"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const data = {
+        repositorio: {
+          kicker: "Fundação",
+          title: "Repositório",
+          color: "#C4621A",
+          desc: "É a pasta do projeto rastreada pelo Git. Dentro dela existe uma pasta oculta chamada <strong>.git</strong> que guarda todo o histórico de versões, configurações e metadados. Um repositório pode ser local (no seu computador) ou remoto (no GitHub). Os dois se sincronizam via push e pull.",
+          code: "git init          → cria um repositório local\ngit clone URL    → copia um repositório remoto",
+        },
+        commit: {
+          kicker: "Snapshot",
+          title: "Commit",
+          color: "#2B4A6F",
+          desc: "Um commit é um registro permanente do estado do projeto em determinado momento. Cada commit tem um ID único (hash), o nome do autor, a data e uma mensagem. É possível voltar a qualquer commit do histórico. <strong>Regra de ouro:</strong> commits pequenos e frequentes com mensagens no imperativo.",
+          code: 'git add .\ngit commit -m "adiciona página de login"\n\n# Boa mensagem: verbo no imperativo + o que mudou\n# Ex: "corrige bug no formulário de cadastro"',
+        },
+        branch: {
+          kicker: "Ramificação",
+          title: "Branch",
+          color: "#2E5940",
+          desc: "Uma branch é uma linha paralela de desenvolvimento. A principal chama-se <strong>main</strong> (ou master). Você cria branches para desenvolver funcionalidades novas sem arriscar o código estável. Quando termina, faz o merge de volta na main.",
+          code: "git checkout -b nova-feature   → cria e muda\ngit checkout main              → volta para main\ngit branch                     → lista branches\ngit branch -d nova-feature     → deleta branch",
+        },
+        merge: {
+          kicker: "Fusão",
+          title: "Merge",
+          color: "#5A2D6E",
+          desc: "O merge une o histórico de duas branches. Git tenta combinar automaticamente. Se duas pessoas editaram a mesma linha do mesmo arquivo, ocorre um <strong>conflito</strong> — você precisa resolver manualmente, escolhendo qual versão manter, e fazer um novo commit.",
+          code: 'git checkout main\ngit merge nova-feature\n\n# Em caso de conflito:\n# 1. Edite o arquivo e resolva o conflito\n# 2. git add .\n# 3. git commit -m "resolve conflito"',
+        },
+        pullrequest: {
+          kicker: "Revisão · GitHub",
+          title: "Pull Request",
+          color: "#8B2E3F",
+          desc: "Um Pull Request (PR) é uma solicitação no GitHub para integrar sua branch na branch principal. Antes do merge, o time pode revisar o código, comentar e sugerir melhorias. É o mecanismo central de colaboração — garante que nada entre sem revisão.",
+          code: "git push origin minha-branch\n\n# No GitHub:\n# → Compare & Pull Request\n# → Aguarde revisão e aprovação\n# → Merge após aprovação",
+        },
+        clone: {
+          kicker: "Cópia completa",
+          title: "Clone",
+          color: "#1E5858",
+          desc: "Clona um repositório do GitHub para o seu computador baixando todos os arquivos, branches e o histórico completo de commits. Diferente de um simples download — o clone mantém a conexão com o repositório remoto para você fazer push e pull livremente.",
+          code: "git clone https://github.com/user/projeto.git\ncd projeto\n# Já conectado ao repositório remoto\ngit remote -v   → confirma a conexão",
+        },
+      };
+
+      function openModal(key) {
+        const d = data[key];
+        if (!d) return;
+        document.getElementById("mKicker").textContent = d.kicker;
+        document.getElementById("mTitle").textContent = d.title;
+        document.getElementById("mDesc").innerHTML = d.desc;
+        document.getElementById("mCode").textContent = d.code;
+        document.getElementById("modalBar").style.background = d.color;
+        document.getElementById("modalOverlay").classList.add("open");
+      }
+
+      function closeModal() {
+        document.getElementById("modalOverlay").classList.remove("open");
+      }
+
+      function closeModalOutside(e) {
+        if (e.target === document.getElementById("modalOverlay")) closeModal();
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+      });
+
+      // Scroll reveal
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((el) => {
+            if (el.isIntersecting) {
+              el.target.classList.add("in");
+              obs.unobserve(el.target);
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
+    </script>
+  </body>
+</html>
